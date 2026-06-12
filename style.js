@@ -12,12 +12,18 @@ function login() {
     if(username === admin.username &&
         password === admin.password
     ) {
+        localStorage.setItem("isLogin", true);
         alert("Đăng nhập thành công");
     } else {
         alert("Thông tin tài khoản hoặc mật khẩu không chính xác");
     }
+}
 function logout() {
+    const isLogin = localStorage.getItem("isLogin");
+    if (!isLogin) {
+        alert("Bạn chưa đăng nhập");
+        return;
+    }
     localStorage.removeItem("isLogin");
     alert("Đã đăng xuất");
-}
 }
