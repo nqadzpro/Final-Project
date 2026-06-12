@@ -29,13 +29,40 @@ function logout() {
 }
 class Room{
     #isBooked = false;
+    #basePrice
     constructor(id, type, floor, basePrice) {
         this.id = id;
         this.type = type;
         this.floor = floor;
         this.basePrice = basePrice
     }
+    get basePrice() {
+        return this.#basePrice;
+    }
+    set basePrice(value) {
+        if (value<0) {
+            throw new Error ("Giá tiền không được âm");
+        }
+        this.#basePrice = value;
+    }
+    book () {
+        if (this.#isBooked) {
+            throw new Error ("Phòng đã được đặt");
+        }
+        this.#isBooked = true;
+        return true;
+    }
+    cancel () {
+        this.#isBooked = false;
+        return true;
+    }
     get isBooked() {
         return this.#isBooked;
     }
 }
+const room1 = new Room(
+    1,
+    "VIP",
+    5,
+    1000000
+);
