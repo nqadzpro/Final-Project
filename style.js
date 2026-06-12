@@ -60,9 +60,11 @@ class Room{
         return this.#isBooked;
     }
 }
-const room1 = new Room(
-    1,
-    "VIP",
-    5,
-    1000000
-);
+class Customer{
+    constructor(id, name, phone, referredBy = null) {
+        this.id = id;
+        this.name = name;
+        this.phone = phone;
+        this.referredBy = referredBy;
+    }
+}
