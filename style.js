@@ -27,3 +27,11 @@ function logout() {
     localStorage.removeItem("isLogin");
     alert("Đã đăng xuất");
 }
+class Room{
+    constructor(id, type, floor, basePrice) {
+        this.id = id;
+        this.type = type;
+        this.floor = floor;
+        this.basePrice = basePrice
+    }
+}
