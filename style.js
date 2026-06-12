@@ -28,10 +28,14 @@ function logout() {
     alert("Đã đăng xuất");
 }
 class Room{
+    #isBooked = false;
     constructor(id, type, floor, basePrice) {
         this.id = id;
         this.type = type;
         this.floor = floor;
         this.basePrice = basePrice
+    }
+    get isBooked() {
+        return this.#isBooked;
     }
 }
