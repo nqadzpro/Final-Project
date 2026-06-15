@@ -85,3 +85,31 @@ td {
 #admin-view nav a:hover {
     color: #3498db;
 }
+.room {
+    cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+#hotel-map {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+.bg-green {
+    background-color: green;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+.bg-red {
+    background-color: red;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+#hotel-map div {
+    padding: 20px;
+    text-align: center;
+    color: white;
+}

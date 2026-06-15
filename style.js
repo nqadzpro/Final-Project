@@ -81,7 +81,7 @@ class BookingSystem {
     addBookingHistory(booking) {
         this.#bookingHistory.push(booking);
     }
-    get addBookingHistory() {
+    get bookingHistory() {
         return this.#bookingHistory;
     }
 }
@@ -110,5 +110,19 @@ const mockRooms = [
         new Room(305, "VIP", 3, 1500000)
     ],
 ];  
-
+function renderHotelMap() {
+    const hotelMap = document.getElementById("hotel-map");
+    hotelMap.innerHTML = "";
+    mockRooms.forEach(floor => {
+        floor.forEach(room => {
+            const roomElement = document.createElement("div");
+            roomElement.textContent = room.id;
+            roomElement.className = 
+                `room ${
+                    room.isBooked ? "bg-red" : "bg-green"}`;
+            hotelMap.appendChild(roomElement);
+        });
+    });
+}
+renderHotelMap();
 
