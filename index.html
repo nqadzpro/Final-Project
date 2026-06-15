@@ -9,7 +9,31 @@
     <header>
     <h1>Hotel Management System</h1>
     </header>
-    <div id="container">
+    <nav id="view">
+        <ul>
+            <li>
+                <a href="#" id="customer-view-btn">Khách hàng</a>
+            </li>
+            <li>
+                <a href="#" id="admin-view-btn">Admin</a>
+            </li>
+        </ul>
+    </nav>
+    <section id="customer-view">
+        <h2>Chào mừng đến với hệ thống quản lý khách sạn.</h2>
+        <h3>Đặt phòng khách sạn</h3>
+        <div id="hotel-map"></div>
+        <form id="booking-form">
+            <input type="text" id="username" placeholder="Tên đăng nhập">
+            <br>
+            <input type="password" id="password" placeholder="Mật khẩu">
+            <br>
+            <button type="button" onclick="login()">Đăng nhập</button>
+            <button type="button" onclick="logout()">Đăng xuất</button>
+        </form>
+    </section>
+    <section id="admin-view" class="hidden">
+        <h2>Admin Dashboard</h2>
         <nav>
             <ul>
                 <li><a href="#">Dashboard</a></li>
@@ -20,19 +44,20 @@
                 <li><a href="#">Báo cáo</a></li>         
             </ul>
         </nav>
-        <main id="content">
-            <h2>Dashboard</h2>
-            <p>Chào mừng đến với hệ thống quản lý khách sạn.</p>
+        <main>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Phòng</th>
+                        <th>Khách hàng</th>
+                        <th>SĐT</th>
+                        <th>Giá</th>
+                    </tr>
+                </thead>
+                <tbody id="history-body"></tbody>
+            </table>
         </main>
-    </div>
-    <form>
-        <input type="text" id="username" placeholder="Tên đăng nhập">
-        <br>
-        <input type="password" id="password" placeholder="Mật khẩu">
-        <br>
-        <button onclick="login()">Đăng nhập</button>
-        <button onclick="logout()">Đăng xuất</button>
-    </form>
+    </section>
     <script src="./style.js"></script>
 </body>
 </html>
