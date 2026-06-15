@@ -68,3 +68,9 @@ class Customer{
         this.referredBy = referredBy;
     }
 }
+class BookingSystem {
+    #room = [];
+    #bookingHistory = [];
+    constructor () {
+    }
+}
