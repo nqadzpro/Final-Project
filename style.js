@@ -99,14 +99,14 @@ const mockRooms = [
         new Room(202, "Standard", 2, 600000),
         new Room(203, "Standard", 2, 600000),
         new Room(204, "Standard", 2, 1200000),
-        new Room(204, "Deluxe", 2, 900000)
+        new Room(205, "Deluxe", 2, 900000)
     ],
 
     [
         new Room(301, "Standard", 3, 700000),
         new Room(302, "Standard", 3, 700000),
         new Room(303, "VIP", 3, 1500000),
-        new Room(304, "Deluxe", 3, 1000000)
+        new Room(304, "Deluxe", 3, 1000000),
         new Room(305, "VIP", 3, 1500000)
     ],
 ];  
