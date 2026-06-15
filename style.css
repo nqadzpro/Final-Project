@@ -25,11 +25,7 @@ header {
 }
 main {
     flex: 1;
-}
-#admin-view {
-    display: grid;
-    grid-template-columns: 220px 1fr;
-    gap: 20px;
+    padding-left: 20px;
 }
 .hidden {
     display: none !important;
@@ -115,4 +111,12 @@ td {
 }
 .selected {
     border: 3px solid blue;
+}
+#admin-layout {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 20px;
+}
+#admin-login-form {
+    margin-bottom: 20px;
 }

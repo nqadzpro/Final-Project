@@ -110,6 +110,7 @@ const mockRooms = [
         new Room(305, "VIP", 3, 1500000)
     ],
 ];  
+const bookingSystem = new BookingSystem();
 let selectedRoom = null;
 function renderHotelMap() {
     const hotelMap = document.getElementById("hotel-map");
@@ -159,6 +160,10 @@ const message = document.getElementById("message");
         }
         try {
             selectedRoom.book();
+            const invoice = {roomId: selectedRoom.id, customerName, customerPhone, price: selectedRoom.basePrice};
+            const invoiceClone = JSON.parse(JSON.stringify(invoice));
+            bookingSystem.addBookingHistory(invoiceClone);
+            renderBookingHistory();
             message.textContent = "Đặt phòng thành công";
             form.reset();
             selectedRoom = null;
@@ -167,4 +172,32 @@ const message = document.getElementById("message");
             message.textContent = error.message;
         }
 });
+function renderBookingHistory() {
+    const historyBody = document.getElementById("history-body");
+    historyBody.innerHTML = "";
+    bookingSystem.bookingHistory.forEach(booking => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${booking.roomId}</td>
+            <td>${booking.customerName}</td>
+            <td>${booking.customerPhone}</td>
+            <td>${booking.price}</td>`;
+        historyBody.appendChild(row);
+    });
+}
 renderHotelMap();
+const customerBtn = document.getElementById("customer-view-btn");
+const adminBtn = document.getElementById("admin-view-btn");
+const customerView = document.getElementById("customer-view");
+const adminView = document.getElementById("admin-view");
+adminBtn.addEventListener("click", function(e) {
+    e.preventDefault();
+    customerView.classList.add("hidden");
+    adminView.classList.remove("hidden");
+});
+customerBtn.addEventListener("click", function(e) {
+    e.preventDefault();
+    console.log("Customer clicked");
+    adminView.classList.add("hidden");
+    customerView.classList.remove("hidden");
+});

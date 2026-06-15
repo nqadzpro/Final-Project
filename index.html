@@ -40,29 +40,31 @@
             <button type="button" onclick="login()">Đăng nhập</button>
             <button type="button" onclick="logout()">Đăng xuất</button>
         </form>
-        <nav>
-            <ul>
-                <li><a href="#">Dashboard</a></li>
-                <li><a href="#">Quản lý phòng</a></li>
-                <li><a href="#">Khách hàng</a></li>
-                <li><a href="#">Đặt phòng</a></li>
-                <li><a href="#">Thanh toán</a></li>
-                <li><a href="#">Báo cáo</a></li>         
-            </ul>
-        </nav>
-        <main>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Phòng</th>
-                        <th>Khách hàng</th>
-                        <th>SĐT</th>
-                        <th>Giá</th>
-                    </tr>
-                </thead>
-                <tbody id="history-body"></tbody>
-            </table>
-        </main>
+        <div id="admin-layout">
+            <nav>
+                <ul>
+                    <li><a href="#">Dashboard</a></li>
+                    <li><a href="#">Quản lý phòng</a></li>
+                    <li><a href="#">Khách hàng</a></li>
+                    <li><a href="#">Đặt phòng</a></li>
+                    <li><a href="#">Thanh toán</a></li>
+                    <li><a href="#">Báo cáo</a></li>         
+                </ul>
+            </nav>
+            <main>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Phòng</th>
+                            <th>Khách hàng</th>
+                            <th>SĐT</th>
+                            <th>Giá</th>
+                        </tr>
+                    </thead>
+                    <tbody id="history-body"></tbody>
+                </table>
+            </main>
+        </div>
     </section>
     <script src="./style.js"></script>
 </body>
