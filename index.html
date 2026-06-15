@@ -24,16 +24,22 @@
         <h3>Đặt phòng khách sạn</h3>
         <div id="hotel-map"></div>
         <form id="booking-form">
-            <input type="text" id="username" placeholder="Tên đăng nhập">
+            <input type="text" id="customer-name" placeholder="Tên khách hàng">
             <br>
-            <input type="password" id="password" placeholder="Mật khẩu">
+            <input type="text" id="customer-phone" placeholder="Số điện thoại">
             <br>
-            <button type="button" onclick="login()">Đăng nhập</button>
-            <button type="button" onclick="logout()">Đăng xuất</button>
+            <button type="submit">Đặt phòng</button>
+            <p id="message"></p>
         </form>
     </section>
     <section id="admin-view" class="hidden">
         <h2>Admin Dashboard</h2>
+        <form id="admin-login-form">
+            <input type="text" id="username" placeholder="Tên đăng nhập">
+            <input type="password" id="password" placeholder="Mật khẩu">
+            <button type="button" onclick="login()">Đăng nhập</button>
+            <button type="button" onclick="logout()">Đăng xuất</button>
+        </form>
         <nav>
             <ul>
                 <li><a href="#">Dashboard</a></li>

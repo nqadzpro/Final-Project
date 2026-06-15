@@ -113,3 +113,6 @@ td {
     text-align: center;
     color: white;
 }
+.selected {
+    border: 3px solid blue;
+}

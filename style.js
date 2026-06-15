@@ -110,6 +110,7 @@ const mockRooms = [
         new Room(305, "VIP", 3, 1500000)
     ],
 ];  
+let selectedRoom = null;
 function renderHotelMap() {
     const hotelMap = document.getElementById("hotel-map");
     hotelMap.innerHTML = "";
@@ -120,9 +121,50 @@ function renderHotelMap() {
             roomElement.className = 
                 `room ${
                     room.isBooked ? "bg-red" : "bg-green"}`;
+            roomElement.addEventListener("click", () => {
+                selectedRoom = room;
+                document.querySelectorAll(".room")
+                .forEach(room => {
+                    room.classList.remove("selected");
+                });
+                roomElement.classList.add("selected");
+            });
             hotelMap.appendChild(roomElement);
         });
     });
 }
+const form = document.getElementById("booking-form");
+const message = document.getElementById("message");
+    form.addEventListener("submit",function(e){
+        e.preventDefault();
+        message.textContent = "";
+        const customerName = document.getElementById("customer-name").value;
+        const customerPhone = document.getElementById("customer-phone").value;
+        const phoneRegex = /^[0-9]{10}$/;
+        if (!customerName || !customerPhone) {
+            message.textContent = "Vui lòng nhập đầy đủ thông tin";
+            return; 
+        }
+        if (!selectedRoom) {
+            message.textContent = "Vui lòng chọn phòng";
+            return;
+        }
+        if (customerName.trim().length < 3) {
+            message.textContent = "Tên khách hàng phải có ít nhất 3 ký tự";
+            return;
+        }
+        if (!phoneRegex.test(customerPhone)) {
+            message.textContent = "Số điện thoại không hợp lệ";
+            return;
+        }
+        try {
+            selectedRoom.book();
+            message.textContent = "Đặt phòng thành công";
+            form.reset();
+            selectedRoom = null;
+            renderHotelMap();
+        } catch(error) {
+            message.textContent = error.message;
+        }
+});
 renderHotelMap();
-
