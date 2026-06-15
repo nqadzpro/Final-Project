@@ -71,14 +71,18 @@ class Customer{
 class BookingSystem {
     #rooms = [];
     #bookingHistory = [];
+    constructor() {}
     addRoom(room) {
         this.#rooms.push(room);
     }
     get rooms() {
         return this.#rooms;
     }
+    addBookingHistory(booking) {
+        this.#bookingHistory.push(booking);
+    }
+    get addBookingHistory() {
+        return this.#bookingHistory;
+    }
 }
-const system = new BookingSystem ();
-const room1 = new Room(1, "VIP", 5, 1000000);
-system.addRoom(room1);
-console.log(system.rooms);
+
