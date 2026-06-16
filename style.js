@@ -86,7 +86,7 @@ class BookingSystem {
         return this.#bookingHistory;
     }
 }
-const mockRooms = [
+let mockRooms = [
     [
         new Room(101, "Standard", 1, 500000),
         new Room(102, "Standard", 1, 500000),
@@ -191,6 +191,7 @@ const message = document.getElementById("message");
             const invoice = {roomId: selectedRoom.id, customerName, customerPhone, price: finalPrice};
             const invoiceClone = JSON.parse(JSON.stringify(invoice));
             bookingSystem.addBookingHistory(invoiceClone);
+            saveData();
             renderBookingHistory();
             renderChart();
             message.textContent = discountMessage ? `${discountMessage}.Đặt phòng thành công` : "Đặt phòng thành công";
@@ -348,5 +349,52 @@ function renderChart() {
     ctx.fillStyle = "green";
     ctx.fillRect(310, 250, 80, -revenue.Deluxe / 5000);
 }
-renderCustomers();
+function saveData() {
+    localStorage.setItem(
+        "bookingHistory",
+        JSON.stringify(
+            bookingSystem.bookingHistory
+        )
+    );
+    localStorage.setItem(
+        "rooms",
+        JSON.stringify(mockRooms)
+    );
+}
+function loadData() {
+    const saveBookings = localStorage.getItem("bookingHistory");
+    const savedRooms = localStorage.getItem("rooms"); 
+    if(savedRooms) {
+        const rawRooms = JSON.parse(savedRooms);
+        const restoredRooms = 
+            rawRooms.map(floor => 
+                floor.map(roomData => 
+                    new Room(
+                        roomData.id,
+                        roomData.type,
+                        roomData.floor,
+                        roomData.basePrice
+                    )
+                )
+            );
+        mockRooms = restoredRooms;
+    }
+    if (saveBookings) {
+        const bookings = JSON.parse(saveBookings);
+        bookings.forEach(booking => {
+            const room = mockRooms
+                .flat()
+                .find(r => r.id === booking.roomId);
+            if (room) {
+                room.book();
+            }
+            bookingSystem.addBookingHistory(booking);
+        });
+    }
+}
+loadData();
+renderBookingHistory();
+renderStatistics();
 renderChart();
+renderCustomers();
+renderHotelMap();
