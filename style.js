@@ -270,3 +270,8 @@ function renderStatistics() {
         customerList.appendChild(li);
     });
 }
+const sortBtn = document.getElementById("sort-price-btn");
+sortBtn.addEventListener("click", function(){
+    bookingSystem.bookingHistory.sort((a,b) => b.price - a.price);
+    renderBookingHistory();
+});
