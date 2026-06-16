@@ -192,6 +192,7 @@ const message = document.getElementById("message");
             const invoiceClone = JSON.parse(JSON.stringify(invoice));
             bookingSystem.addBookingHistory(invoiceClone);
             renderBookingHistory();
+            renderChart();
             message.textContent = discountMessage ? `${discountMessage}.Đặt phòng thành công` : "Đặt phòng thành công";
             form.reset();
             selectedRoom = null;
@@ -318,4 +319,34 @@ function renderCustomers() {
         customerBody.appendChild(row);
     });
 }
+function calculateRevenueByType () {
+    const revenue = {
+        Standard: 0,
+        VIP: 0,
+        Deluxe: 0
+    };
+    bookingSystem.bookingHistory.forEach(booking => {
+        const room = 
+            mockRooms 
+                .flat()
+                .find(r => r.id === booking.roomId);
+        if(room) {
+            revenue[room.type] += booking.price;
+        }
+    });
+    return revenue;
+}
+function renderChart() {
+    const canvas = document.getElementById("revenue-chart");
+    const ctx = canvas.getContext("2d");
+    const revenue = calculateRevenueByType();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "blue";
+    ctx.fillRect(50, 250, 80, -revenue.Standard / 5000);
+    ctx.fillStyle = "red";
+    ctx.fillRect(180, 250, 80, -revenue.VIP / 5000);
+    ctx.fillStyle = "green";
+    ctx.fillRect(310, 250, 80, -revenue.Deluxe / 5000);
+}
 renderCustomers();
+renderChart();
