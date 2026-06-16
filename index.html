@@ -21,9 +21,9 @@
     </nav>
     <section id="customer-view">
         <h2>Chào mừng đến với hệ thống quản lý khách sạn.</h2>
-        <h3>Đặt phòng khách sạn</h3>
         <div id="hotel-map"></div>
         <form id="booking-form">
+            <h3>Đặt phòng khách sạn</h3>
             <input type="text" id="customer-name" placeholder="Tên khách hàng">
             <br>
             <input type="text" id="customer-phone" placeholder="Số điện thoại">
@@ -31,6 +31,10 @@
             <button type="submit">Đặt phòng</button>
             <p id="message"></p>
         </form>
+        <h3>Gia đình/Nhóm đông</h3>
+        <input type="number" id="room-quantity" min="1" placeholder="Nhập số lượng">
+        <button type="button" id="suggest-btn">Gợi ý phòng</button>
+        <p id="suggest-message"></p>
     </section>
     <section id="admin-view" class="hidden">
         <h2>Admin Dashboard</h2>

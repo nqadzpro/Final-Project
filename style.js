@@ -1,3 +1,4 @@
+let highlightedRooms = [];
 function login() {
     const admin = {
         username: "admin",
@@ -119,9 +120,15 @@ function renderHotelMap() {
         floor.forEach(room => {
             const roomElement = document.createElement("div");
             roomElement.textContent = room.id;
-            roomElement.className = 
-                `room ${
-                    room.isBooked ? "bg-red" : "bg-green"}`;
+            if (room.isBooked) {
+                roomElement.className = "room bg-red";
+            }
+            else if (highlightedRooms.includes(room)) {
+                roomElement.className = "room bg-highlight";
+            } 
+            else {
+                roomElement.className = "room bg-green";
+            }
             roomElement.addEventListener("click", () => {
                 selectedRoom = room;
                 document.querySelectorAll(".room")
@@ -200,4 +207,37 @@ customerBtn.addEventListener("click", function(e) {
     console.log("Customer clicked");
     adminView.classList.add("hidden");
     customerView.classList.remove("hidden");
+});
+function suggestAdjacentRooms(quantity) {
+    for (const floor of mockRooms) {
+        if (quantity > floor.length) {
+            continue;
+        }
+        for (let i=0; i<=floor.length - quantity; i++) {
+            const group = floor.slice(i, i + quantity);
+            const available = group.every(room => !room.isBooked);
+            if (available) {
+                return group;
+            }
+        }
+    }
+    return null;
+}
+const suggestBtn = document.getElementById("suggest-btn");
+const suggestMessage = document.getElementById("suggest-message");
+suggestBtn.addEventListener("click", function() {
+    const quantity = Number(document.getElementById("room-quantity").value);
+    if(quantity<=0) {
+        suggestMessage.textContent = "Vui lòng nhập số lượng hợp lệ";
+        return;
+    }
+    const result = suggestAdjacentRooms(quantity);
+    console.log(result);
+    if (!result) {
+        suggestMessage.textContent = "Không tìm thấy nhóm phòng phù hợp";
+        return;
+    }
+    highlightedRooms = result;
+    suggestMessage.textContent = `Đã tìm thấy ${quantity} phòng liền kề`;
+    renderHotelMap();
 });
