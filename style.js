@@ -171,10 +171,12 @@ const message = document.getElementById("message");
             const invoiceClone = JSON.parse(JSON.stringify(invoice));
             bookingSystem.addBookingHistory(invoiceClone);
             renderBookingHistory();
+            renderStatistics();
             message.textContent = "Đặt phòng thành công";
             form.reset();
             selectedRoom = null;
             renderHotelMap();
+            renderStatistics();
         } catch(error) {
             message.textContent = error.message;
         }
@@ -241,3 +243,30 @@ suggestBtn.addEventListener("click", function() {
     suggestMessage.textContent = `Đã tìm thấy ${quantity} phòng liền kề`;
     renderHotelMap();
 });
+function getHighValueBookings() {
+    return bookingSystem.bookingHistory.filter(
+        booking => booking.price > 2000000
+    );
+}
+function caculateTotalRevenue() {
+    return bookingSystem.bookingHistory.reduce(
+        (total, booking) => total + booking.price, 0);}
+function getCustomerNames() {
+    return bookingSystem.bookingHistory.map(
+        booking => booking.customerName
+    );
+}
+function renderStatistics() {
+    const totalRevenue = caculateTotalRevenue();
+    const highValueBookings = getHighValueBookings();
+    const customerNames = getCustomerNames();
+    document.getElementById("total-revenue").textContent = `Tổng doanh thu: ${totalRevenue.toLocaleString()} VNĐ`;
+    document.getElementById("high-value-count").textContent = `Hóa đơn trên 2 triệu: ${highValueBookings.length}`;
+    const customerList = document.getElementById("customer-list");
+    customerList.innerHTML = "";
+    customerNames.forEach(name => {
+        const li = document.createElement("li");
+        li.textContent = name;
+        customerList.appendChild(li);
+    });
+}
