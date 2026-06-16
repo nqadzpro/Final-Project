@@ -111,6 +111,12 @@ const mockRooms = [
         new Room(305, "VIP", 3, 1500000)
     ],
 ];  
+const customers = [
+    new Customer(1, "Nguyen Van A", "0900000001", null),
+    new Customer(2, "Tran Van B", "0900000002", 1),
+    new Customer(3, "Le Van C", "0900000003", 2),
+    new Customer(4, "Pham Van D", "0900000004", 3)
+];
 const bookingSystem = new BookingSystem();
 let selectedRoom = null;
 function renderHotelMap() {
@@ -146,6 +152,7 @@ const message = document.getElementById("message");
     form.addEventListener("submit",function(e){
         e.preventDefault();
         message.textContent = "";
+        let discountMessage = "";
         const customerName = document.getElementById("customer-name").value;
         const customerPhone = document.getElementById("customer-phone").value;
         const phoneRegex = /^[0-9]{10}$/;
@@ -167,12 +174,25 @@ const message = document.getElementById("message");
         }
         try {
             selectedRoom.book();
-            const invoice = {roomId: selectedRoom.id, customerName, customerPhone, price: selectedRoom.basePrice};
+            let finalPrice = selectedRoom.basePrice;
+            const customer = customers.find(
+                c => c.phone === customerPhone
+            );
+            if (customer) {
+                const points = calculateReferralPoints(
+                    customer.id,
+                    customers
+                );
+                if (points >= 20) {
+                    finalPrice *= 0.95;
+                    discountMessage = "Bạn được giảm giá 5%";
+                }
+            }
+            const invoice = {roomId: selectedRoom.id, customerName, customerPhone, price: finalPrice};
             const invoiceClone = JSON.parse(JSON.stringify(invoice));
             bookingSystem.addBookingHistory(invoiceClone);
             renderBookingHistory();
-            renderStatistics();
-            message.textContent = "Đặt phòng thành công";
+            message.textContent = discountMessage ? `${discountMessage}.Đặt phòng thành công` : "Đặt phòng thành công";
             form.reset();
             selectedRoom = null;
             renderHotelMap();
@@ -248,7 +268,7 @@ function getHighValueBookings() {
         booking => booking.price > 2000000
     );
 }
-function caculateTotalRevenue() {
+function calculateTotalRevenue() {
     return bookingSystem.bookingHistory.reduce(
         (total, booking) => total + booking.price, 0);}
 function getCustomerNames() {
@@ -257,7 +277,7 @@ function getCustomerNames() {
     );
 }
 function renderStatistics() {
-    const totalRevenue = caculateTotalRevenue();
+    const totalRevenue = calculateTotalRevenue();
     const highValueBookings = getHighValueBookings();
     const customerNames = getCustomerNames();
     document.getElementById("total-revenue").textContent = `Tổng doanh thu: ${totalRevenue.toLocaleString()} VNĐ`;
@@ -275,3 +295,27 @@ sortBtn.addEventListener("click", function(){
     bookingSystem.bookingHistory.sort((a,b) => b.price - a.price);
     renderBookingHistory();
 });
+function calculateReferralPoints(customerId, allCustomers) {
+    const customer = allCustomers.find (c => c.id === customerId);
+    if (!customer || customer.referredBy === null) {
+        return 0;
+    }
+    return (
+        10+
+        calculateReferralPoints(customer.referredBy, allCustomers)
+    );
+}
+function renderCustomers() {
+    const customerBody = document.getElementById("customer-body");
+    customerBody.innerHTML = "";
+    customers.forEach(customer => {
+        const points = calculateReferralPoints(customer.id, customers);
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${customer.id}</td>
+            <td>${customer.name}</td>
+            <td>${points}</td>`;
+        customerBody.appendChild(row);
+    });
+}
+renderCustomers();
