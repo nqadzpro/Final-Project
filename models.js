@@ -1,0 +1,90 @@
+class Room{
+    #isBooked = false;
+    #basePrice
+    constructor(id, type, floor, basePrice) {
+        this.id = id;
+        this.type = type;
+        this.floor = floor;
+        this.basePrice = basePrice
+    }
+    get basePrice() {
+        return this.#basePrice;
+    }
+    set basePrice(value) {
+        if (value<0) {
+            throw new Error ("Giá tiền không được âm");
+        }
+        this.#basePrice = value;
+    }
+    book () {
+        if (this.#isBooked) {
+            throw new Error ("Phòng đã được đặt");
+        }
+        this.#isBooked = true;
+        return true;
+    }
+    cancel () {
+        this.#isBooked = false;
+        return true;
+    }
+    get isBooked() {
+        return this.#isBooked;
+    }
+}
+class Customer{
+    constructor(id, name, phone, referredBy = null) {
+        this.id = id;
+        this.name = name;
+        this.phone = phone;
+        this.referredBy = referredBy;
+    }
+}
+class BookingSystem {
+    #rooms = [];
+    #bookingHistory = [];
+    constructor() {}
+    addRoom(room) {
+        this.#rooms.push(room);
+    }
+    get rooms() {
+        return this.#rooms;
+    }
+    addBookingHistory(booking) {
+        this.#bookingHistory.push(booking);
+    }
+    get bookingHistory() {
+        return this.#bookingHistory;
+    }
+}
+let mockRooms = [
+    [
+        new Room(101, "Standard", 1, 500000),
+        new Room(102, "Standard", 1, 500000),
+        new Room(103, "Standard", 1, 500000),
+        new Room(104, "Standard", 1, 500000),
+        new Room(105, "VIP", 1, 800000)
+    ],
+
+    [
+        new Room(201, "Standard", 2, 600000),
+        new Room(202, "Standard", 2, 600000),
+        new Room(203, "Standard", 2, 600000),
+        new Room(204, "Standard", 2, 1200000),
+        new Room(205, "Deluxe", 2, 900000)
+    ],
+
+    [
+        new Room(301, "Standard", 3, 700000),
+        new Room(302, "Standard", 3, 700000),
+        new Room(303, "VIP", 3, 1500000),
+        new Room(304, "Deluxe", 3, 1000000),
+        new Room(305, "VIP", 3, 1500000)
+    ],
+];  
+const customers = [
+    new Customer(1, "Nguyen Van A", "0900000001", null),
+    new Customer(2, "Tran Van B", "0900000002", 1),
+    new Customer(3, "Le Van C", "0900000003", 2),
+    new Customer(4, "Pham Van D", "0900000004", 3)
+];
+const bookingSystem = new BookingSystem();
