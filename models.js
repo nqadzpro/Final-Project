@@ -30,6 +30,15 @@ class Room{
     get isBooked() {
         return this.#isBooked;
     }
+    toJSON() {
+        return {
+            id: this.id,
+            type: this.type,
+            floor: this.floor,
+            basePrice: this.basePrice,
+            isBooked: this.isBooked
+        };
+    }
 }
 class Customer{
     constructor(id, name, phone, referredBy = null) {
@@ -82,9 +91,9 @@ let mockRooms = [
     ],
 ];  
 const customers = [
-    new Customer(1, "Nguyen Van A", "0900000001", null),
-    new Customer(2, "Tran Van B", "0900000002", 1),
-    new Customer(3, "Le Van C", "0900000003", 2),
-    new Customer(4, "Pham Van D", "0900000004", 3)
+    new Customer(1, "Nguyen Van A", "0987456845", null),
+    new Customer(2, "Tran Van B", "0935564672", 1),
+    new Customer(3, "Le Van C", "0968424673", 2),
+    new Customer(4, "Pham Van D", "0922564784", 3)
 ];
 const bookingSystem = new BookingSystem();

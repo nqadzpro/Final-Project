@@ -4,7 +4,13 @@ function renderHotelMap() {
     mockRooms.forEach(floor => {
         floor.forEach(room => {
             const roomElement = document.createElement("div");
-            roomElement.textContent = room.id;
+            roomElement.innerHTML = `
+                <div class="room-id">${room.id}</div>
+                <div class="room-type">${room.type}</div>
+                <div class="room-price">
+                    ${room.basePrice.toLocaleString()} VNĐ
+                </div>
+            `;
             if (room.isBooked) {
                 roomElement.className = "room bg-red";
             }

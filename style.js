@@ -14,6 +14,10 @@ function login() {
         password === admin.password
     ) {
         localStorage.setItem("isLogin", true);
+        updateAdminView();
+        updateLoginUI();
+        document.getElementById("username").value = "";
+        document.getElementById("password").value = "";
         alert("Đăng nhập thành công");
     } else {
         alert("Thông tin tài khoản hoặc mật khẩu không chính xác");
@@ -26,7 +30,31 @@ function logout() {
         return;
     }
     localStorage.removeItem("isLogin");
+    updateAdminView();
+    updateLoginUI();
     alert("Đã đăng xuất");
+}
+function updateAdminView() {
+    const isLogin = localStorage.getItem("isLogin");
+    const adminContent =
+        document.getElementById("admin-content");
+    if (isLogin) {
+        adminContent.classList.remove("hidden");
+    } else {
+        adminContent.classList.add("hidden");
+    }
+}
+function updateLoginUI() {
+    const isLogin = localStorage.getItem("isLogin");
+    const loginArea = document.getElementById("login-area");
+    const logoutBtn = document.getElementById("logout-btn");
+    if (isLogin) {
+        loginArea.classList.add("hidden");
+        logoutBtn.classList.remove("hidden");
+    } else {
+        loginArea.classList.remove("hidden");
+        logoutBtn.classList.add("hidden");
+    }
 }
 let selectedRoom = null;
 const form = document.getElementById("booking-form");
@@ -126,6 +154,8 @@ sortBtn.addEventListener("click", function(){
     renderBookingHistory();
 });
 loadData();
+updateAdminView();
+updateLoginUI();
 renderBookingHistory();
 renderStatistics();
 renderChart();
