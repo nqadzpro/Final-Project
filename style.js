@@ -1,4 +1,5 @@
 let highlightedRooms = [];
+//Xử lý logic đăng nhập
 function login() {
     const admin = {
         username: "admin",
@@ -23,6 +24,7 @@ function login() {
         alert("Thông tin tài khoản hoặc mật khẩu không chính xác");
     }
 }
+//Xử lý logic đăng xuất
 function logout() {
     const isLogin = localStorage.getItem("isLogin");
     if (!isLogin) {
@@ -34,6 +36,7 @@ function logout() {
     updateLoginUI();
     alert("Đã đăng xuất");
 }
+//Hiển thị giao diện Admin khi đã đăng nhập và ẩn khi đăng xuất
 function updateAdminView() {
     const isLogin = localStorage.getItem("isLogin");
     const adminContent =
@@ -44,6 +47,7 @@ function updateAdminView() {
         adminContent.classList.add("hidden");
     }
 }
+//Hiển thị giao diện form đăng nhập khi đang ở trạng thái đăng xuất và ẩn form đăng nhập khi đã đăng nhập
 function updateLoginUI() {
     const isLogin = localStorage.getItem("isLogin");
     const loginArea = document.getElementById("login-area");
@@ -59,6 +63,7 @@ function updateLoginUI() {
 let selectedRoom = null;
 const form = document.getElementById("booking-form");
 const message = document.getElementById("message");
+//Xử lý nghiệp vụ đặt phòng và giảm giá 5% hóa đơn cho người có điểm >= 20
     form.addEventListener("submit",function(e){
         e.preventDefault();
         message.textContent = "";
@@ -113,17 +118,18 @@ const message = document.getElementById("message");
             message.textContent = error.message;
         }
 });
-
 renderHotelMap();
 const customerBtn = document.getElementById("customer-view-btn");
 const adminBtn = document.getElementById("admin-view-btn");
 const customerView = document.getElementById("customer-view");
 const adminView = document.getElementById("admin-view");
+//Xử lý nghiệp vụ khi người dùng bấm nút Admin để chuyển đổi giao diện
 adminBtn.addEventListener("click", function(e) {
     e.preventDefault();
     customerView.classList.add("hidden");
     adminView.classList.remove("hidden");
 });
+//Xử lý nghiệp vụ khi người dùng bấm nút khách hàng để chuyển đổi giao diện
 customerBtn.addEventListener("click", function(e) {
     e.preventDefault();
     console.log("Customer clicked");
@@ -132,6 +138,7 @@ customerBtn.addEventListener("click", function(e) {
 });
 const suggestBtn = document.getElementById("suggest-btn");
 const suggestMessage = document.getElementById("suggest-message");
+//Gợi ý tìm phòng liền kề
 suggestBtn.addEventListener("click", function() {
     const quantity = Number(document.getElementById("room-quantity").value);
     if(quantity<=0) {
@@ -148,6 +155,7 @@ suggestBtn.addEventListener("click", function() {
     suggestMessage.textContent = `Đã tìm thấy ${quantity} phòng liền kề`;
     renderHotelMap();
 });
+//Sắp xếp hóa đơn theo số tiền giảm dần
 const sortBtn = document.getElementById("sort-price-btn");
 sortBtn.addEventListener("click", function(){
     bookingSystem.bookingHistory.sort((a,b) => b.price - a.price);

@@ -1,3 +1,4 @@
+//Tính điểm giới thiệu khách hàng bằng đệ quy
 function calculateReferralPoints(customerId, allCustomers) {
     const customer = allCustomers.find (c => c.id === customerId);
     if (!customer || customer.referredBy === null) {
@@ -8,6 +9,7 @@ function calculateReferralPoints(customerId, allCustomers) {
         calculateReferralPoints(customer.referredBy, allCustomers)
     );
 }
+//Tính doanh thu theo từng loại phòng
 function calculateRevenueByType () {
     const revenue = {
         Standard: 0,
@@ -17,7 +19,7 @@ function calculateRevenueByType () {
     bookingSystem.bookingHistory.forEach(booking => {
         const room = 
             mockRooms 
-                .flat()
+                .flat() //Chuyển đổi từ mảng 2 chiều thành mảng 1 chiều
                 .find(r => r.id === booking.roomId);
         if(room) {
             revenue[room.type] += booking.price;
@@ -25,19 +27,23 @@ function calculateRevenueByType () {
     });
     return revenue;
 }
+//Lọc các hóa đơn có giá trị > 2tr
 function getHighValueBookings() {
     return bookingSystem.bookingHistory.filter(
         booking => booking.price > 2000000
     );
 }
+//Tính tổng doanh thu
 function calculateTotalRevenue() {
     return bookingSystem.bookingHistory.reduce(
         (total, booking) => total + booking.price, 0);}
+//Lấy danh sách tên khách hàng
 function getCustomerNames() {
     return bookingSystem.bookingHistory.map(
         booking => booking.customerName
     );
 }
+//Duyệt từng tầng để tìm , lấy ra các nhóm phòng liền kề có số lượng đúng bằng yêu cầu
 function suggestAdjacentRooms(quantity) {
     for (const floor of mockRooms) {
         if (quantity > floor.length) {
@@ -53,6 +59,7 @@ function suggestAdjacentRooms(quantity) {
     }
     return null;
 }
+//Lưu dữ liệu của hệ thống vào LocalStorage
 function saveData() {
     localStorage.setItem(
         "bookingHistory",
@@ -65,6 +72,7 @@ function saveData() {
         JSON.stringify(mockRooms)
     );
 }
+//Khôi phục dữ liệu để tránh f5 không mất đi dữ liệu
 function loadData() {
     const saveBookings = localStorage.getItem("bookingHistory");
     const savedRooms = localStorage.getItem("rooms"); 

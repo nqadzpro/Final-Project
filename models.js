@@ -85,9 +85,9 @@ let mockRooms = [
     [
         new Room(301, "Standard", 3, 700000),
         new Room(302, "Standard", 3, 700000),
-        new Room(303, "VIP", 3, 1500000),
+        new Room(303, "VIP", 3, 2500000),
         new Room(304, "Deluxe", 3, 1000000),
-        new Room(305, "VIP", 3, 1500000)
+        new Room(305, "VIP", 3, 2500000)
     ],
 ];  
 const customers = [

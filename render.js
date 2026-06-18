@@ -1,3 +1,4 @@
+//Hiển thị sơ đồ phòng khách sạn
 function renderHotelMap() {
     const hotelMap = document.getElementById("hotel-map");
     hotelMap.innerHTML = "";
@@ -32,6 +33,7 @@ function renderHotelMap() {
         });
     });
 }
+//Hiển thị lịch sử đặt phòng
 function renderBookingHistory() {
     const historyBody = document.getElementById("history-body");
     historyBody.innerHTML = "";
@@ -45,6 +47,7 @@ function renderBookingHistory() {
         historyBody.appendChild(row);
     });
 }
+//Hiển thị bảng thống kê dành cho phần Admin
 function renderStatistics() {
     const totalRevenue = calculateTotalRevenue();
     const highValueBookings = getHighValueBookings();
@@ -59,6 +62,7 @@ function renderStatistics() {
         customerList.appendChild(li);
     });
 }
+//Vẽ biểu đồ doanh thu
 function renderChart() {
     const canvas = document.getElementById("revenue-chart");
     const ctx = canvas.getContext("2d");
@@ -71,6 +75,7 @@ function renderChart() {
     ctx.fillStyle = "green";
     ctx.fillRect(310, 250, 80, -revenue.Deluxe / 5000);
 }
+//Hiển thị danh sách khách hàng và điểm thưởng
 function renderCustomers() {
     const customerBody = document.getElementById("customer-body");
     customerBody.innerHTML = "";
